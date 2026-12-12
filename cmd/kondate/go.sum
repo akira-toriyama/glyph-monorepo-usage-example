@@ -1,2 +1,4 @@
-github.com/akira-toriyama/glyph-monorepo-usage-example/recipe v0.1.0 h1:VmoJTM2xMLSEwJDVs9kqOAHaOakha377SqKShlp4niY=
-github.com/akira-toriyama/glyph-monorepo-usage-example/recipe v0.1.0/go.mod h1:dhwI578lEb9gnFtVphQTHGfvwJqDX1Ktods7DxUAM0M=
+github.com/akira-toriyama/glyph-monorepo-usage-example/recipe v0.1.1 h1:QryGlFjGDU8nWQYYViFYrhS+iV9/XLDUk3oGFX2ctQs=
+github.com/akira-toriyama/glyph-monorepo-usage-example/recipe v0.1.1/go.mod h1:1+tu0exBLKzEgQHtlCNnEw++vfPpxXn/3v8K62oQQaE=
+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=

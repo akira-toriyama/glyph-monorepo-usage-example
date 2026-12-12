@@ -1,9 +1,8 @@
 # kondate
 
 kondate is a command-line tool and Go library for planning a week of dinners
-from a folder of recipe files. It is under construction: so far, the library
-reads a recipe file and scales it to another number of servings, and the
-command-line tool has no commands yet.
+from a folder of recipe files. It is under construction: so far, it reads a
+recipe file and scales the recipe to another number of servings.
 
 This repository is a worked example of adopting
 [glyph](https://github.com/akira-toriyama/glyph): its commits, pull requests and
@@ -18,6 +17,12 @@ Each directory below is one Go module.
 |---|---|
 | [recipe](recipe) | the library for reading, writing and scaling recipe files |
 | [cmd/kondate](cmd/kondate) | the `kondate` command-line tool |
+
+## Install
+
+```sh
+go install github.com/akira-toriyama/glyph-monorepo-usage-example/cmd/kondate@latest
+```
 
 ## Recipe files
 
@@ -39,6 +44,22 @@ serves: 2
   out, as for the salt above.
 
 Blank lines are skipped. Any line not described above is an error.
+
+The [recipes](recipes) folder holds three recipe files to try the commands on.
+
+## Commands
+
+### kondate scale
+
+```sh
+kondate scale -serves 4 recipes/oyakodon.txt
+```
+
+This command prints the recipe in `recipes/oyakodon.txt` for 4 servings, in
+the recipe file format. To scale the recipe, the command uses the recipe
+library at the version that [cmd/kondate/go.mod](cmd/kondate/go.mod) requires.
+The section [The recipe library](#the-recipe-library) says how an amount is
+scaled.
 
 ## The recipe library
 

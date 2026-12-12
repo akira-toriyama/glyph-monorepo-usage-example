@@ -29,6 +29,18 @@ func TestScale(t *testing.T) {
 	}
 }
 
+func TestScaleFullWidth(t *testing.T) {
+	path := writeRecipe(t, "# Rice\nserves: 2\n\n- rice: １５０ｇ\n")
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"scale", "-serves", "4", path}, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit %d, stderr: %s", code, stderr.String())
+	}
+	want := "# Rice\nserves: 4\n\n- rice: 300ｇ\n"
+	if stdout.String() != want {
+		t.Errorf("stdout =\n%s\nwant\n%s", stdout.String(), want)
+	}
+}
+
 func TestExitCodes(t *testing.T) {
 	good := writeRecipe(t, "# Rice\nserves: 2\n- rice: 150 g\n")
 	bad := writeRecipe(t, "rice\n")

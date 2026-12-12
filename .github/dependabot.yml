@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # cmd/kondate is not listed: only a commit with a sigil, never a bot, moves
+  # a requirement on another module of this repository to a newer version
+  # (CLAUDE.md).
+  - package-ecosystem: gomod
+    directory: /recipe
+    schedule:
+      interval: weekly

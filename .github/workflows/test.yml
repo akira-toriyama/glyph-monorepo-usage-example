@@ -1,0 +1,23 @@
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache-dependency-path: "**/go.mod"
+      # No go.work: each module is tested alone, so it builds against the
+      # versions its own go.mod requires.
+      - run: |
+          for mod in $(git ls-files go.mod '*/go.mod'); do
+            (cd "$(dirname "$mod")" && go test ./...)
+          done

@@ -1,8 +1,9 @@
 # kondate
 
 kondate is a command-line tool and Go library for planning a week of dinners
-from a folder of recipe files. It is under construction: neither the library
-nor the command-line tool does anything yet.
+from a folder of recipe files. It is under construction: so far, the library
+reads a recipe file and scales it to another number of servings, and the
+command-line tool has no commands yet.
 
 This repository is a worked example of adopting
 [glyph](https://github.com/akira-toriyama/glyph): its commits, pull requests and
@@ -17,6 +18,49 @@ Each directory below is one Go module.
 |---|---|
 | [recipe](recipe) | the library for reading, writing and scaling recipe files |
 | [cmd/kondate](cmd/kondate) | the `kondate` command-line tool |
+
+## Recipe files
+
+A recipe file holds one recipe:
+
+```text
+# Oyakodon
+serves: 2
+
+- chicken thigh: 200 g
+- egg: 3
+- soy sauce: 2 tbsp
+- salt
+```
+
+- The first line is `#` and the recipe's name.
+- `serves:` gives the number of servings that the amounts are for.
+- Each `- ingredient: amount` line is one ingredient. The amount may be left
+  out, as for the salt above.
+
+Blank lines are skipped. Any line not described above is an error.
+
+## The recipe library
+
+```sh
+go get github.com/akira-toriyama/glyph-monorepo-usage-example/recipe@latest
+```
+
+```go
+r, err := recipe.Load("oyakodon.txt")
+if err != nil {
+	log.Fatal(err)
+}
+fmt.Print(r.Scale(4))
+```
+
+`Load` reads a recipe file. `Scale` returns the recipe for another number of
+servings, and printing a recipe writes it in the recipe file format. The first
+number in each amount is multiplied, and the text around it is kept: `200 g`
+for 2 servings is `400 g` for 4. A number is a whole number (`3`), a decimal
+(`1.5`) or a fraction (`1/2`). The result of the multiplication is a decimal
+rounded to two decimal places. An amount with no number, such as `a pinch`, is
+kept as written.
 
 ## License
 

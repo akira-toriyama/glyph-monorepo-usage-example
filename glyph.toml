@@ -24,6 +24,10 @@ exclude_authors = ['dependabot[bot]', 'renovate[bot]']
 [[packages]]
 path = "recipe"
 
+# Tags planner/vX.Y.Z; a scope calls it (planner).
+[[packages]]
+path = "planner"
+
 # Tags cmd/kondate/vX.Y.Z; a scope calls it (kondate).
 [[packages]]
 path = "cmd/kondate"

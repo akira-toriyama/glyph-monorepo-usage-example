@@ -16,6 +16,7 @@ Each directory below is one Go module.
 | Directory | What it is |
 |---|---|
 | [recipe](recipe) | the library for reading, writing and scaling recipe files |
+| [planner](planner) | the library for planning the dinners of consecutive days |
 | [cmd/kondate](cmd/kondate) | the `kondate` command-line tool |
 
 ## Install

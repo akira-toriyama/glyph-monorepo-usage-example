@@ -1,9 +1,8 @@
 # kondate
 
 kondate is a command-line tool and Go library for planning a week of dinners
-from a folder of recipe files. It is under construction: so far, the command
-scales a recipe to another number of servings, and the planner library plans
-the dinners of consecutive days.
+from a folder of recipe files. It also scales a recipe to another number of
+servings.
 
 This repository is a worked example of adopting
 [glyph](https://github.com/akira-toriyama/glyph): its commits, pull requests and
@@ -33,6 +32,7 @@ A recipe file holds one recipe:
 ```text
 # Oyakodon
 serves: 2
+main: chicken
 
 - chicken thigh: 200 g
 - egg: 3
@@ -42,15 +42,15 @@ serves: 2
 
 - The first line is `#` and the recipe's name.
 - `serves:` gives the number of servings that the amounts are for.
-- `main:` names the main ingredient, as in `main: chicken`. The line may be
-  left out. The recipe library reads it; the `kondate` command does not read
-  it yet.
+- `main:` names the main ingredient. A file may leave the line out, but
+  `kondate plan` needs it in every recipe it reads.
 - Each `- ingredient: amount` line is one ingredient. The amount may be left
   out, as for the salt above.
 
 Blank lines are skipped. Any line not described above is an error.
 
-The [recipes](recipes) folder holds three recipe files to try the commands on.
+The [recipes](recipes) folder holds sample recipe files to try the commands
+on.
 
 ## Commands
 
@@ -65,6 +65,34 @@ the recipe file format. To scale the recipe, the command uses the recipe
 library at the version that [cmd/kondate/go.mod](cmd/kondate/go.mod) requires.
 The section [The recipe library](#the-recipe-library) says how an amount is
 scaled.
+
+### kondate plan
+
+```sh
+kondate plan recipes/*.txt
+```
+
+This command prints a dinner for each day of a week, and no two days in a
+row share a main ingredient:
+
+```text
+day 1: Oyakodon (chicken)
+day 2: Saba misoni (mackerel)
+day 3: Nikujaga (beef)
+day 4: Teriyaki chicken (chicken)
+day 5: Saba misoni (mackerel)
+day 6: Oyakodon (chicken)
+day 7: Nikujaga (beef)
+```
+
+- `-days N` plans N days instead of 7, from 1 to 366.
+- `-seed N` can give another plan. Without it, the seed is 1.
+- The same recipes, `-days` and `-seed` always give the same plan, whatever
+  the paths of the files and their order on the command line.
+
+The command plans with the planner library at the version that
+[cmd/kondate/go.mod](cmd/kondate/go.mod) requires. The section
+[The planner library](#the-planner-library) says which recipe each day takes.
 
 ## The recipe library
 

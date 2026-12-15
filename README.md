@@ -150,6 +150,19 @@ method, so the planner module does not require the recipe module.
   text. A plan of two or more days needs at least two main ingredients among
   its dishes.
 
+## Versions
+
+Each module has versions of its own, with tags such as `recipe/v1.0.0`, and
+each version says what a user of that module can expect:
+
+- Below 1.0.0, a minor version may change or remove what an earlier version
+  offered.
+- From 1.0.0 on, only a new major version changes or removes what a user of
+  the module relies on: for `recipe`, its exported names and the recipe file
+  format. A minor version adds to them, and a patch version fixes them.
+- Each major version from 2 on has a module path of its own, ending in `/v2`
+  and so on, as Go modules require.
+
 ## License
 
 [MIT](LICENSE)

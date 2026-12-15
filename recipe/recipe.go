@@ -1,5 +1,8 @@
 // Package recipe reads, writes and scales kondate recipe files. The file
 // format is described in the repository's README.
+//
+// From 1.0.0 on, only a new major version of this module changes or removes
+// an exported name of this package or a part of the recipe file format.
 package recipe
 
 import (

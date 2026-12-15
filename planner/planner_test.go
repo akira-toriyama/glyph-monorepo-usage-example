@@ -206,3 +206,50 @@ func TestPlanRejects(t *testing.T) {
 		t.Errorf("one day from one main ingredient: plan %v, error %v", plan, err)
 	}
 }
+
+func TestPlanAfterKeepsDayOneApart(t *testing.T) {
+	for seed := range uint64(50) {
+		for _, after := range []string{"beef", "chicken", "mackerel"} {
+			plan, err := PlanAfter(week, 7, seed, after)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if plan[0].main == after {
+				t.Fatalf("seed %d, after %s: day 1 is %s", seed, after, names(plan))
+			}
+			for d := 1; d < len(plan); d++ {
+				if plan[d].main == plan[d-1].main {
+					t.Fatalf("seed %d, after %s: days %d and %d share %s: %s", seed, after, d, d+1, plan[d].main, names(plan))
+				}
+			}
+		}
+	}
+}
+
+func TestPlanAfterNothingIsPlan(t *testing.T) {
+	for seed := range uint64(20) {
+		plan, err := Plan(week, 7, seed)
+		if err != nil {
+			t.Fatal(err)
+		}
+		after, err := PlanAfter(week, 7, seed, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(plan, after) {
+			t.Errorf("seed %d: Plan gives %s, PlanAfter with no after gives %s", seed, names(plan), names(after))
+		}
+	}
+}
+
+func TestPlanAfterRejectsOnlyThatIngredient(t *testing.T) {
+	chicken := []dish{{"Oyakodon", "chicken"}, {"Teriyaki chicken", "chicken"}}
+	_, err := PlanAfter(chicken, 1, 1, "chicken")
+	want := `every dish has the main ingredient "chicken", so day 1 would share it with the dinner before`
+	if err == nil || err.Error() != want {
+		t.Errorf("err = %v, want %s", err, want)
+	}
+	if _, err := PlanAfter(chicken, 1, 1, "beef"); err != nil {
+		t.Errorf("one day after beef: %v", err)
+	}
+}

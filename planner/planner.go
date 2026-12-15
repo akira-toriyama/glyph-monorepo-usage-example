@@ -26,28 +26,11 @@ type Dish interface {
 // Plan returns an error when dishes is empty, when days is below 1, and when
 // days is above 1 but every dish has the same main ingredient.
 func Plan[D Dish](dishes []D, days int, seed uint64) ([]D, error) {
-	return plan(dishes, days, seed, "")
-}
-
-// PlanAfter is Plan for days that follow a dinner whose main ingredient is
-// after: day 1 does not share it. To plan a week that follows another, pass
-// the main ingredient of the other week's last day. PlanAfter with an empty
-// after is Plan.
-//
-// PlanAfter also returns an error when every dish has after as its main
-// ingredient.
-func PlanAfter[D Dish](dishes []D, days int, seed uint64, after string) ([]D, error) {
-	return plan(dishes, days, seed, after)
-}
-
-func plan[D Dish](dishes []D, days int, seed uint64, after string) ([]D, error) {
 	switch {
 	case len(dishes) == 0:
 		return nil, errors.New("no dishes to plan")
 	case days < 1:
 		return nil, fmt.Errorf("days must be above 0, got %d", days)
-	case after != "" && oneMainIngredient(dishes) && dishes[0].MainIngredient() == after:
-		return nil, fmt.Errorf("every dish has the main ingredient %q, so day 1 would share it with the dinner before", after)
 	case days > 1 && oneMainIngredient(dishes):
 		return nil, fmt.Errorf("every dish has the main ingredient %q, so two days in a row would share it", dishes[0].MainIngredient())
 	}
@@ -58,12 +41,7 @@ func plan[D Dish](dishes []D, days int, seed uint64, after string) ([]D, error) 
 	plan := make([]D, 0, days)
 	for range days {
 		allowed := func(i int) bool {
-			if len(plan) == 0 {
-				// Compared alone, an empty after would bar each dish whose
-				// main ingredient is empty.
-				return after == "" || dishes[i].MainIngredient() != after
-			}
-			return dishes[i].MainIngredient() != plan[len(plan)-1].MainIngredient()
+			return len(plan) == 0 || dishes[i].MainIngredient() != plan[len(plan)-1].MainIngredient()
 		}
 		least := -1
 		for i := range dishes {

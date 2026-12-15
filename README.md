@@ -118,9 +118,6 @@ method, so the planner module does not require the recipe module.
 - The last argument is a seed. Another seed can give another plan, and the
   same dishes in the same order, the same days and the same seed always give
   the same plan.
-- `PlanAfter` takes one more argument, the main ingredient of the dinner
-  before day 1, and day 1 does not share it. To plan a week that follows
-  another, pass the main ingredient of the other week's last day.
 - Two dishes share a main ingredient when `MainIngredient` returns the same
   text. A plan of two or more days needs at least two main ingredients among
   its dishes.

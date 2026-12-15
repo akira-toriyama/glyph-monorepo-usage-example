@@ -66,3 +66,15 @@ func TestExitCodes(t *testing.T) {
 		})
 	}
 }
+
+func TestScaleDecimalStartingWithPoint(t *testing.T) {
+	path := writeRecipe(t, "# Rice\nserves: 2\nmain: rice\n\n- salt: .5 tsp\n")
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"scale", "-serves", "4", path}, &stdout, &stderr); code != 0 {
+		t.Fatalf("exit %d, stderr: %s", code, stderr.String())
+	}
+	want := "# Rice\nserves: 4\nmain: rice\n\n- salt: 1 tsp\n"
+	if stdout.String() != want {
+		t.Errorf("stdout =\n%s\nwant\n%s", stdout.String(), want)
+	}
+}

@@ -19,6 +19,139 @@ Each directory below is one Go module.
 | [planner](planner) | the library for planning the dinners of consecutive days |
 | [cmd/kondate](cmd/kondate) | the `kondate` command-line tool |
 
+## The glyph example
+
+[`glyph.toml`](glyph.toml) declares each module as a line: a series of
+versions with tags of its own, such as `recipe/v1.0.0`. A commit moves every
+line whose files it touches, and a file outside every module, such as this
+README, belongs to no line. The pull requests below were merged by squash.
+Each has a merge-preview comment that says, for each line, what merging it
+does to the version. Each release below was a draft that glyph rewrote on
+every push to `main` until the draft was published.
+
+### Adoption
+
+- [`glyph.toml`](glyph.toml) holds the commit grammar, written by
+  `glyph init --gemoji`, and one `[[packages]]` entry for each module. It
+  declares no root package.
+- Three workflows call glyph:
+  [`commit-lint.yml`](.github/workflows/commit-lint.yml) lints the commit
+  messages, [`version-preview.yml`](.github/workflows/version-preview.yml)
+  posts the merge-preview comment, and
+  [`release.yml`](.github/workflows/release.yml) writes a draft release for
+  each line. Each pins a release tag of glyph.
+- The repository settings allow only squash merges, as `glyph doctor`
+  recommends.
+- [295118f] scaffolds `recipe` and `cmd/kondate`, [5c32d6e] adds
+  `glyph.toml`, and [842adf6] adds the three workflows. These commits were
+  pushed straight to `main`, each with the sigil `=`, so no release was
+  drafted.
+- No line needed a baseline tag. With no tag on a line, glyph reads the whole
+  history when it drafts the line's release. The release run warned about
+  each line without a tag, and for `planner` it offered a baseline tag,
+  which nobody cut.
+- [#1] is the first pull request. Its `^` commit drafted [recipe/v0.1.0],
+  whose notes have no compare link because no earlier tag of `recipe`
+  exists. [#4] did the same for `cmd/kondate`, with [cmd/kondate/v0.1.0].
+
+### Lines
+
+- [#7] adds the `planner` module and its `[[packages]]` entry, with `=`
+  only. The merge preview reads `glyph.toml` from `main`, where `planner`
+  was not declared yet, so the first commit that moves `planner` waited for
+  the next pull request.
+- [#8] moves two lines. Its merge-preview comment opens with one line for
+  `recipe` and one for `planner`, and its merge drafted a release for each.
+  Only [recipe/v0.2.0] was published then. The draft of `planner` stayed,
+  [#9] added to it, and it was published as [planner/v0.1.0].
+- glyph does not follow the dependencies between the modules. [#5] fixes
+  `recipe`, and [#6] brings the fix to `cmd/kondate` by moving the
+  requirement in `cmd/kondate/go.mod` to [recipe/v0.1.1]: its `~` gave
+  [cmd/kondate/v0.1.1]. [#13] moves the requirement to [recipe/v1.0.0]
+  with `=`, because a user of the command sees no change.
+
+### Pull requests
+
+- [#8] holds five commits: a refactor (`=`) and a main line (`^`) for
+  `recipe`, the planner library (`^`), a fix for a bug in recipe/v0.1.1 (`~`), and
+  documentation (`=`). On `main`, the squash left one subject: the pull
+  request's title, with `^` and no scope, as it moves two lines. The notes
+  of [recipe/v0.2.0] still list the fix under Fixes, because glyph reads the
+  commits inside each pull request.
+- [#11] holds a `~` commit that brings the fix of recipe/v0.2.0 to
+  `cmd/kondate` and a `^` commit that adds the plan command. The notes of
+  [cmd/kondate/v0.2.0] list one under Fixes and the other under Features.
+- The merge-preview comment of [#5] says that merging raises the patch
+  version of `recipe`. The one of [#3] says that merging moves nothing.
+
+### A refused commit
+
+- [#9] adds `planner.PlanAfter`, and [#10] reverts it. GitHub wrote the
+  revert commit as `Revert ":sparkles:(planner)^ add PlanAfter to plan days that follow a known d…"`,
+  cutting the reverted subject short, and the lint job refused it: the
+  message cannot say whether a published release offers the feature that
+  the revert commit removes. The author's comment on #10 shows the refusal,
+  the `git tag --contains` that listed planner/v0.1.0, and the reworded
+  subject, `:rewind:(planner)! Revert "…"`.
+- The `!` gave [planner/v0.2.0]: below 1.0.0, a `!` raises the minor
+  version. A program that calls `PlanAfter` builds against planner/v0.1.0
+  and not against planner/v0.2.0.
+
+### Releases
+
+- [recipe/v0.1.1] and [cmd/kondate/v0.1.1] are patch releases, from the `~`
+  of [#5] and [#6].
+- [recipe/v0.2.0] and [cmd/kondate/v0.2.0] are minor releases.
+- [planner/v0.2.0] comes from the `!` of [#10].
+- [recipe/v1.0.0] comes from [#12]: a `!` that removes `ScaleAmount`, and a
+  `%` that declares `recipe` stable.
+- A `Co-authored-by:` trailer adds `with` and the co-author's name to the
+  commit's line in the notes, as in [recipe/v0.1.1].
+
+### What glyph does not need
+
+- [`CLAUDE.md`](CLAUDE.md) tells Claude Code how to write commits, pull
+  requests and releases here: what glyph checks, and the judgments that it
+  cannot check, such as which line a commit should move. glyph does not read
+  it. [#2] added it.
+- [`test.yml`](.github/workflows/test.yml) runs the tests of every module,
+  and [`dependabot.yml`](.github/dependabot.yml) asks Dependabot for weekly
+  updates of the dependencies of `recipe`. [#3] added both.
+- The `CodeQL` and `Analyze (actions)` checks on pull requests come from
+  GitHub code scanning.
+- Automation opens two kinds of pull request. Dependabot's pull requests
+  update the dependencies of `recipe`. Their commits carry no sigil:
+  `exclude_authors` in `glyph.toml` keeps them out of the lint and the
+  version, and the next release of `recipe` lists them under Dependencies.
+  Pull requests titled `:arrow_up:(ci)= pin glyph vX.Y.Z (…)` change the
+  release tag of glyph that the three workflows pin.
+
+[295118f]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/commit/295118f08594aad426c874b7f5ac6ce7b033c1b7
+[5c32d6e]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/commit/5c32d6e5e01622542bf90abccde4012883645fed
+[842adf6]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/commit/842adf685401e35b0bb4fcc2060465375d6d7982
+[#1]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/1
+[#2]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/2
+[#3]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/3
+[#4]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/4
+[#5]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/5
+[#6]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/6
+[#7]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/7
+[#8]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/8
+[#9]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/9
+[#10]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/10
+[#11]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/11
+[#12]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/12
+[#13]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/13
+[recipe/v0.1.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.1.0
+[recipe/v0.1.1]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.1.1
+[recipe/v0.2.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.2.0
+[recipe/v1.0.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v1.0.0
+[planner/v0.1.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/planner/v0.1.0
+[planner/v0.2.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/planner/v0.2.0
+[cmd/kondate/v0.1.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/cmd/kondate/v0.1.0
+[cmd/kondate/v0.1.1]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/cmd/kondate/v0.1.1
+[cmd/kondate/v0.2.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/cmd/kondate/v0.2.0
+
 ## Install
 
 ```sh

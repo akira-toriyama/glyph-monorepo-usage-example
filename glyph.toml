@@ -28,6 +28,10 @@ path = "recipe"
 [[packages]]
 path = "planner"
 
+# Tags calendar/vX.Y.Z; a scope calls it (calendar).
+[[packages]]
+path = "calendar"
+
 # Tags cmd/kondate/vX.Y.Z; a scope calls it (kondate).
 [[packages]]
 path = "cmd/kondate"

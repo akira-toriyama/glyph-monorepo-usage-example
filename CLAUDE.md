@@ -29,7 +29,10 @@ it says what to do. Add nothing to this file for a rule on this list.
   each message as you write it.
 - When a pull request holds two or more commits besides merge commits, the
   squash lands its title as the subject on `main`, and the lint job judges the
-  title against the grammar.
+  title against the grammar. Write `?` where the title's sigil goes, as in
+  `:sparkles:(recipe)? add the main line`: the merge-preview job replaces the
+  `?` with the highest sigil among the commits. The job also corrects a sigil
+  written by hand that is not the highest.
 - The lint refuses a commit with a version sigil that touches only shared
   files, unless its scope names a line: `:memo:(recipe)~ …`. It also refuses a
   commit whose scope names one line while its files belong to another.
@@ -76,16 +79,9 @@ meet a judgment it lacks.
   its scope names a line, and does not check that the line changes.
 - **A fix to what the same pull request added is `=`.** `~` is for a bug that
   a published release has.
-- **The title of a pull request with two or more commits takes the highest
-  sigil among them**, in the order `=`, `~`, `^`, `!`, `%`. Its scope names
-  the line when the pull request moves one line, and it has no scope when the
-  pull request moves two or more lines. The lint checks the title's grammar,
-  not its sigil or its scope.
-- **A pull request that adds a line holds only `=` commits.** One commit adds
-  the module's directory and its `[[packages]]` entry. The first commit that
-  moves the line goes in a later pull request: the merge preview reads
-  `glyph.toml` from the base branch, where the line is not declared yet, and
-  refuses a version sigil on the line's files.
+- **The title's scope names the line when the pull request moves one line.**
+  The title has no scope when the pull request moves two or more lines. The
+  lint does not check the title's scope.
 - **Reverting a `^` commit is `!` when a published release of the line offers
   the feature and someone could use it, and `^` otherwise.** The lint's
   refusal says how to list the releases that offer it.
@@ -133,9 +129,10 @@ meet a judgment it lacks.
 - When the lint refuses a commit and you reword it, leave one comment on the
   pull request with the refusal and the fix: the reworded commit replaces the
   refused one in the pull request's commit list.
-- Declare every Go module as a `[[packages]]` entry, and declare no root
-  package: with a root package, the files of a module that nobody declared
-  would move the root line.
+- Declare every Go module as a `[[packages]]` entry, in the commit that adds
+  the module's directory. Commits that move the new line can follow in the same
+  pull request. Declare no root package: with a root package, the files of a
+  module that nobody declared would move the root line.
 - A module requires another module of this repository at a published version:
   run `go get <module>@<version>` in the requiring module. Never commit a
   `replace` directive or a `go.work` file. `go install <package>@<version>`

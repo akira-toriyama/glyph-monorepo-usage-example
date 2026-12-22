@@ -58,12 +58,12 @@ No tool checks these, so each is yours to get right. Add to this list when you
 meet a judgment it lacks.
 
 - **Choose the sigil as a user of the line sees the change.** A user of a
-  library module sees its exported API, and a user of `recipe` also sees the
-  recipe file format. A user of `cmd/kondate` sees the commands, their flags
-  and their output. `~` fixes something they use, `^` adds something, `!`
-  changes or removes something they rely on, and `=` changes none of these:
-  documentation, tests and workflows are `=`. Take the gemoji code from
-  `glyph emoji`.
+  library module sees its exported API. A user of `recipe` also sees the recipe
+  file format, and a user of `calendar` the calendar file. A user of
+  `cmd/kondate` sees the commands, their flags and their output. `~` fixes
+  something they use, `^` adds something, `!` changes or removes something they
+  rely on, and `=` changes none of these: documentation, tests and workflows
+  are `=`. Take the gemoji code from `glyph emoji`.
 - **One sigil counts for every line the commit moves.** A `(recipe)~` commit
   that also touches a file of `cmd/kondate` moves both lines, each by a patch.
   When

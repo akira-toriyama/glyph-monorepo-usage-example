@@ -37,9 +37,9 @@ every push to `main` until the draft was published.
 - Three workflows call glyph:
   [`commit-lint.yml`](.github/workflows/commit-lint.yml) lints the commit
   messages, [`version-preview.yml`](.github/workflows/version-preview.yml)
-  posts the merge-preview comment, and
-  [`release.yml`](.github/workflows/release.yml) writes a draft release for
-  each line. Each pins a release tag of glyph.
+  posts the merge-preview comment and writes the sigil of the pull request's
+  title, and [`release.yml`](.github/workflows/release.yml) writes a draft
+  release for each line. Each pins a release tag of glyph.
 - The repository settings allow only squash merges, as `glyph doctor`
   recommends.
 - [295118f] scaffolds `recipe` and `cmd/kondate`, [5c32d6e] adds
@@ -57,9 +57,9 @@ every push to `main` until the draft was published.
 ### Lines
 
 - [#7] adds the `planner` module and its `[[packages]]` entry, with `=`
-  only. The merge preview reads `glyph.toml` from `main`, where `planner`
-  was not declared yet, so the first commit that moves `planner` waited for
-  the next pull request.
+  only. The merge preview of glyph v8.0.1, which the workflows pinned then,
+  read `glyph.toml` from `main`, where `planner` was not declared yet. So the
+  first commit that moves `planner` waited for the next pull request.
 - [#8] moves two lines. Its merge-preview comment opens with one line for
   `recipe` and one for `planner`, and its merge drafted a release for each.
   Only [recipe/v0.2.0] was published then. The draft of `planner` stayed,

@@ -284,6 +284,31 @@ method, so the planner module does not require the recipe module.
   text. A plan of two or more days needs at least two main ingredients among
   its dishes.
 
+## The calendar library
+
+```sh
+go get github.com/akira-toriyama/glyph-monorepo-usage-example/calendar@latest
+```
+
+```go
+now := time.Now()
+file, err := calendar.Format([]string{"Oyakodon", "Nikujaga"}, now, now)
+```
+
+`Format` returns the text of an iCalendar file ([RFC 5545]), the format in which
+calendar programs exchange events. The file holds an all-day event for each
+dinner: the first is on the date of the second argument, and each later one is
+on the day after the one before it. The last argument is the time that the file
+records as the time its events were written.
+
+- An event does not mark its day as busy.
+- The UID of an event depends on its date alone, so two files give the event of
+  the same date the same UID.
+- `Format` takes the names of the dinners, so the calendar module requires
+  neither the recipe module nor the planner module.
+
+[RFC 5545]: https://www.rfc-editor.org/rfc/rfc5545
+
 ## Versions
 
 Each module has versions of its own, with tags such as `recipe/v1.0.0`, and

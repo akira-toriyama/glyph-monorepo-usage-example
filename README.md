@@ -65,6 +65,11 @@ every push to `main` until the draft was published.
   `recipe` and one for `planner`, and its merge drafted a release for each.
   Only [recipe/v0.2.0] was published then. The draft of `planner` stayed,
   [#9] added to it, and it was published as [planner/v0.1.0].
+- [#19] adds the `calendar` module, its `[[packages]]` entry and its first `^`
+  commit in one pull request. The merge preview of glyph v8.1.1, which the
+  workflows pinned by then, read the `glyph.toml` that the merge leaves. So
+  the merge-preview comment names the first version of the line,
+  [calendar/v0.1.0].
 - glyph does not follow the dependencies between the modules. [#5] fixes
   `recipe`, and [#6] brings the fix to `cmd/kondate` by moving the
   requirement in `cmd/kondate/go.mod` to [recipe/v0.1.1]: its `~` gave
@@ -82,6 +87,10 @@ every push to `main` until the draft was published.
 - [#11] holds a `~` commit that brings the fix of recipe/v0.2.0 to
   `cmd/kondate` and a `^` commit that adds the plan command. The notes of
   [cmd/kondate/v0.2.0] list one under Fixes and the other under Features.
+- The title of [#19] was written with `?` where its sigil goes. The
+  merge-preview job replaced the `?` with `^`, the highest sigil among the
+  three commits. The timeline of #19 shows the change of title, and the end of
+  the merge-preview comment names the two sigils.
 - The merge-preview comment of [#5] says that merging raises the patch
   version of `recipe`. The one of [#3] says that merging moves nothing.
 
@@ -95,6 +104,7 @@ every push to `main` until the draft was published.
   the `git tag --contains` that listed planner/v0.1.0, and the reworded
   subject, `:rewind:(planner)! Revert "…"`.
 - The `!` gave [planner/v0.2.0]: below 1.0.0, a `!` raises the minor
+[calendar/v0.1.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/calendar/v0.1.0
   version. A program that calls `PlanAfter` builds against planner/v0.1.0
   and not against planner/v0.2.0.
 
@@ -143,6 +153,7 @@ every push to `main` until the draft was published.
 [#11]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/11
 [#12]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/12
 [#13]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/13
+[#19]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/pull/19
 [recipe/v0.1.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.1.0
 [recipe/v0.1.1]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.1.1
 [recipe/v0.2.0]: https://github.com/akira-toriyama/glyph-monorepo-usage-example/releases/tag/recipe/v0.2.0
